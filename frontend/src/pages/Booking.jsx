@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 import "../styles/booking.css";
 
 function Booking() {
+  const { getToken } = useAuth();
   const [formData, setFormData] = useState({
     'full-name': '',
     email: '',

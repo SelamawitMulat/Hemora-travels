@@ -52,6 +52,16 @@ hemora-travels/
    npm install
    ```
 
+4. **Create Admin User (Optional):**
+   ```bash
+   cd backend
+   npm run create-admin
+   ```
+   This creates an admin account:
+   - Email: `admin@hemoratravels.com`
+   - Password: `admin123`
+   ⚠️ **Change this password after first login!**
+
 ### Running the Application
 
 #### Option 1: Run Both Servers (Recommended)
@@ -102,20 +112,27 @@ You can run the frontend and backend separately in different terminals.
 
 - **API Endpoints:**
 
+  **Authentication:**
+  - `POST /api/auth/register` - Register a new user
+  - `POST /api/auth/login` - Login user (returns JWT token)
+  - `POST /api/auth/verify` - Verify JWT token
+
   **Contacts:**
-  - `GET /api/contacts` - Get all contact submissions
+  - `GET /api/contacts` - Get all contact submissions (admin)
   - `POST /api/contacts` - Submit a contact form
   - `DELETE /api/contacts/:id` - Delete a contact (admin)
 
   **Bookings:**
-  - `GET /api/bookings` - Get all bookings
-  - `POST /api/bookings` - Submit a booking
+  - `GET /api/bookings` - Get all bookings (admin)
+  - `GET /api/bookings/my` - Get user's own bookings (authenticated)
+  - `POST /api/bookings` - Submit a booking (optionally authenticated)
+  - `PUT /api/bookings/:id/status` - Update booking status (admin)
   - `DELETE /api/bookings/:id` - Delete a booking (admin)
 
 - **Database:**
   - SQLite database stored in `backend/database/data.sqlite`
   - Auto-created on first server start
-  - Tables: `contacts`, `bookings`
+  - Tables: `users`, `contacts`, `bookings`
 
 ## 🛠️ Technologies Used
 
@@ -139,15 +156,23 @@ You can run the frontend and backend separately in different terminals.
 - Form validation with user feedback
 - Smooth page transitions (SPA)
 
+✅ **Authentication System:**
+- User registration and login
+- JWT token-based authentication
+- Protected routes for authenticated users
+- User dashboard to view personal bookings
+- Admin dashboard for managing all bookings and contacts
+
 ✅ **Data Persistence:**
 - Contact form submissions saved to database
-- Booking submissions saved to database
+- Booking submissions saved to database (linked to users if logged in)
 - RESTful API for data management
 
 ✅ **Modern Architecture:**
 - Component-based React frontend
 - RESTful backend API
 - SQLite database for local development
+- Password hashing with bcrypt
 
 ## 🔧 Development
 
@@ -189,13 +214,48 @@ cd backend
 npm start
 ```
 
+## 🔐 Authentication
+
+### User Registration & Login
+
+Users can register and login through the frontend:
+- **Register:** `/register` - Create a new account
+- **Login:** `/login` - Login to existing account
+
+### User Roles
+
+- **Customer:** Default role for registered users
+  - Can view their own bookings in dashboard
+  - Bookings are automatically linked to their account
+  
+- **Admin:** Special role for managing the system
+  - Access to admin dashboard at `/admin`
+  - Can view all bookings and contacts
+  - Can update booking statuses
+  - Can delete contacts
+
+### Creating Admin Account
+
+Run the admin creation script:
+```bash
+cd backend
+npm run create-admin
+```
+
+Default admin credentials:
+- Email: `admin@hemoratravels.com`
+- Password: `admin123`
+
+⚠️ **Important:** Change the admin password after first login!
+
 ## 🗄️ Database
 
 The SQLite database is automatically created in `backend/database/data.sqlite` when you first run the server.
 
 **Schema:**
+- `users` table: id, name, email, password (hashed), role, created_at
 - `contacts` table: id, name, email, message, created_at
-- `bookings` table: id, full_name, email, phone, category, destination, departure_date, return_date, travelers, travel_class, payment, special_requests, created_at
+- `bookings` table: id, user_id (nullable), full_name, email, phone, category, destination, departure_date, return_date, travelers, travel_class, payment, special_requests, status, created_at
 
 ## 🌐 API Usage Examples
 
