@@ -12,6 +12,8 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
-    "better-sqlite3": "^12.6.2"
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^12.6.2",
+    "jsonwebtoken": "^9.0.3"
   }
 }

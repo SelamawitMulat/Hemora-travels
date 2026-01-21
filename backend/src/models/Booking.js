@@ -1,15 +1,16 @@
 const db = require('../config/database');
 
 class Booking {
-  static create(data) {
+  static create(data, userId = null) {
     const stmt = db.prepare(`
       INSERT INTO bookings (
-        full_name, email, phone, category, destination,
+        user_id, full_name, email, phone, category, destination,
         departure_date, return_date, travelers, travel_class,
         payment, special_requests
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     `);
     const result = stmt.run(
+      userId,
       data['full-name'] || data.full_name,
       data.email,
       data.phone,
@@ -23,6 +24,16 @@ class Booking {
       data['special-requests'] || data.special_requests || null
     );
     return { id: result.lastInsertRowid, ...data };
+  }
+
+  static findByUserId(userId) {
+    const stmt = db.prepare('SELECT * FROM bookings WHERE user_id = ? ORDER BY created_at DESC');
+    return stmt.all(userId);
+  }
+
+  static updateStatus(id, status) {
+    const stmt = db.prepare('UPDATE bookings SET status = ? WHERE id = ?');
+    return stmt.run(status, id);
   }
 
   static findAll() {
