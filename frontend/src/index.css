@@ -1,0 +1,7 @@
+/* App-wide CSS entry point: keep minimal resets here and import your existing styles. */
+@import "./styles/index.css";
+
+html, body {
+  margin: 0;
+  padding: 0;
+}

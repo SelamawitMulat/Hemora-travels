@@ -1,0 +1,386 @@
+/*for the whole page */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Raleway', sans-serif;
+}
+body {
+    line-height: 1.6;
+    color: #333;
+    background-color: #f2f2f2;
+    
+}
+a{
+    text-decoration:none;
+}
+
+/* navigation bar style for booking page */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 15px 30px;
+    background-color: #0077cc;
+    color: white;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+  }
+  
+.navbar .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+.navbar .logo img {
+    height: 50px;
+    
+}
+.navbar .logo h1 {
+    
+    color: white;
+    font-size: 1.8rem;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+.nav-links li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background 0.3s;
+  }
+  
+.nav-links li a:hover {
+    background-color: #005fa3;
+}
+/* Hide checkbox */
+#menu-toggle {
+    display: none;
+}
+/* Hamburger icon */
+.hamburger {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: white;
+}
+
+/* ================= HERO SECTION ================= */
+.booking-hero {
+    padding: 120px 20px 80px;
+    text-align: center;
+    color:black;
+}
+.booking-hero h2 {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+.booking-hero p {
+    font-size: 1.2rem;
+}
+
+/* our booking form */
+.booking-section {
+    max-width: 900px;
+    margin: -40px auto 40px auto;
+    padding: 40px 20px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+.booking-form h2 {
+    margin-bottom: 15px;
+    color: #0077cc;
+}
+.booking-form label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border 0.3s;
+}
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
+    border-color: #0077cc;
+    outline: none;
+}
+.booking-form textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ================= Payment Methods ================= */
+.payment-methods {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+.payment-methods #choice{
+    color:#0077cc;
+    font-size:1.2rem;
+    font-weight: bold;
+}
+.payment-option {
+    flex: 1 1 45%;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    background-color: #f9f9f9;
+}
+.payment-option input {
+    display: none; /* hide radio button itself */
+}
+.payment-option span {
+    flex: 1;
+    padding: 15px;
+    display: block;
+}
+/* Highlight selected bank */
+.payment-option input:checked + span {
+    background-color: #0077cc;
+    color: white;
+    border-radius: 8px;
+}
+.payment-option:hover {
+    background-color: #e0f0ff;
+}
+
+/* ================= Pricing Table ================= */
+.pricing-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+.pricing-table th,
+.pricing-table td {
+    border: 1px solid #ccc;
+    padding: 12px;
+    text-align: center;
+}
+.pricing-table th {
+    background-color: #0077cc;
+    color: white;
+}
+.pricing-table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/*  Buttons inside the form  */
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-start;
+}
+.booking-form button {
+    padding: 12px 25px;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+.booking-form button[type="submit"] {
+    background-color: #0077cc;
+    color: white;
+}
+.booking-form button[type="submit"]:hover {
+    background-color: #005fa3;
+}
+.booking-form button[type="reset"] {
+    background-color: #ccc;
+    color: #333;
+}
+.booking-form button[type="reset"]:hover {
+    background-color: #999;
+}
+
+/* ================= JS form messages ================= */
+#form-message.form-message,
+#form-message {
+    margin-top: 8px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    min-height: 20px;
+}
+.form-message--success { background: #e7f7ef; color: #146b3a; border: 1px solid #bfe9d0; }
+.form-message--error { background: #fdecec; color: #8a1f1f; border: 1px solid #f6bcbc; }
+.form-message--info { background: #eef6ff; color: #0b4a7a; border: 1px solid #cfe6ff; }
+
+/* ================= FOOTER ================= */
+footer {
+    background-color: #0d1b2a;
+    color: #fff;
+    padding: 40px 20px 20px 20px;
+}
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: auto;
+}
+.footer-about,
+.footer-links,
+.footer-social {
+    flex: 1;
+    min-width: 250px;
+    margin: 10px;
+}
+.footer-about h3,
+.footer-links h4,
+.footer-social h4 {
+    margin-bottom: 15px;
+}
+.footer-links ul {
+    list-style: none;
+    padding: 0;
+}
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+.footer-links ul li a {
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+.footer-links ul li a:hover {
+    color: #1da1f2;
+}
+/*social icons*/
+.footer-social {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+.footer-social .icon {
+    font-size: 40px;
+    color: #fff;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+.footer-social .icon:hover {
+    transform: translateY(-5px);
+}
+.footer-social .icon::after {
+    content: attr(data-name);
+    position: absolute;
+    top: 95%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 14px;
+    color: white;
+    opacity: 0;
+    transition: 0.25s;
+    pointer-events: none;
+    white-space: nowrap;
+}
+.footer-social .icon:hover::after {
+    opacity: 1;
+}
+.footer-social .facebook:hover {
+    color: #1877F2;
+}
+.footer-social .twitter:hover {
+    color: #1DA1F2;
+}
+.footer-social .instagram:hover {
+    color: #E1306C;
+}
+.footer-social .tiktok:hover {
+    color: #000000;
+}
+.footer-social .youtube:hover {
+    color: #FF0000;
+}
+.footer-social .email:hover {
+    color: #D44638;
+}
+.footer-bottom {
+    text-align: center;
+    margin-top: 20px;
+    border-top: 1px solid #fff;
+    padding-top: 15px;
+    font-size: 14px;
+}
+
+/* ================= Responsive ================= */
+@media screen and (max-width: 768px) {
+    .navbar {
+        flex-direction: row;
+        align-items: center;
+        padding: 15px 20px;
+    }
+    .nav-links {
+        display: flex !important;
+        flex-direction: column;
+        gap: 15px;
+        position: absolute;
+        top: 60px;
+        right: 20px;
+        background-color: #0077cc;
+        padding: 10px 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        transition: all 0.3s ease;
+        visibility: hidden;
+        opacity: 0;
+    }
+    #menu-toggle:checked + .hamburger + .nav-links {
+        visibility: visible;
+        opacity: 1;
+    }
+    .hamburger {
+        display: block;
+        margin-left: auto;
+        cursor: pointer;
+    }
+
+    /* Make payment boxes full width on small screens */
+    .payment-option {
+        flex: 1 1 100%;
+    }
+}
+@media (max-width: 500px) {
+    
+    .navbar {
+      flex-direction: row;
+      gap: 15px;
+      padding:10px;
+    }
+    .navbar ul.nav-links {
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-container {
+      flex-direction: column;
+      text-align: center;
+    }
+  }

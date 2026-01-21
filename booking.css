@@ -217,6 +217,20 @@ a{
     background-color: #999;
 }
 
+/* ================= JS form messages ================= */
+#form-message.form-message,
+#form-message {
+    margin-top: 8px;
+    margin-bottom: 16px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-weight: 600;
+    min-height: 20px;
+}
+.form-message--success { background: #e7f7ef; color: #146b3a; border: 1px solid #bfe9d0; }
+.form-message--error { background: #fdecec; color: #8a1f1f; border: 1px solid #f6bcbc; }
+.form-message--info { background: #eef6ff; color: #0b4a7a; border: 1px solid #cfe6ff; }
+
 /* ================= FOOTER ================= */
 footer {
     background-color: #0d1b2a;

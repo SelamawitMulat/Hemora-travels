@@ -450,3 +450,26 @@ footer {
   .hero-content h2 { font-size: 1.2rem; }
   .footer-container { flex-direction: column; text-align: center; }
 }
+
+/* ================= Vanilla JS UI helpers ================= */
+.ht-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(13, 27, 42, 0.95);
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9999;
+  max-width: min(520px, 92vw);
+  text-align: center;
+}
+.ht-toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.ht-toast--warning { background: rgba(230, 184, 0, 0.95); color: #0d1b2a; }
