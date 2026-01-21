@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hemora Travels</title>
+  <link rel="icon" type="image/x-icon" href="Assets/ favicon2.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!--my navigation bar-->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="Assets/logo.png" alt="Hemora Travels Logo"></a>
+      <h1>Hemora Travels</h1>
+    </div>
+    <!-- JS hook for hamburger menu -->
+    <input type="checkbox" id="menu-toggle"/>
+    <label for="menu-toggle" class="hamburger"><i class="fas fa-bars"></i></label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="booking.html">Book Now</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- hero section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Hemora Travels</h1>
+      <h2>Discover breathtaking destinations across Ethiopia!</h2>
+      <a href="destinations.html" class="btn">Explore Now</a>
+    </div>
+    <!-- JS hook for hero video (optional for animations) -->
+    <video id="hero-video" style="display:none;"></video>
+  </section>
+
+  <!-- my popular destinations section -->
+  <section class="destinations">
+    <h2 class="section-title">Popular Destinations</h2>
+    <div class="destination-grid">
+      <div class="card" id="dest1">
+        <img src="Assets/Lalibela.jpeg" alt="Lalibela Church">
+        <h3>Lalibela</h3>
+        <p>Explore the famous rock-hewn churches.</p>
+      </div>
+      <div class="card" id="dest2">
+        <img src="Assets/Aksum.jpeg" alt="Aksum Monument">
+        <h3>Axum</h3>
+        <p>Discover the ancient obelisks and rich history</p>
+      </div>
+      <div class="card" id="dest3">
+        <img src="Assets/Erta Ale.jpeg" alt="Erta Ale">
+        <h3>Erta Ale</h3>
+        <p>A continuously active shield volcano in the Afar Region of Ethiopia</p>
+      </div>
+      <div class="card" id="dest4">
+        <img src="Assets/Gonder.jpeg" alt="Gonder castle">
+        <h3>Gonder(Fassiledes castle)</h3>
+        <p>Visit Gondar, the "Camelot of Africa", Ethiopia's capital 1636-1684.</p>
+      </div>
+      <div class="card" id="dest5">
+        <img src="Assets/Lake Tana.jpeg" alt="Lake Tana">
+        <h3>Lake Tana</h3>
+        <p>The beautiful lake in Bahirdar, Amhara region of Ethiopia</p>
+      </div>
+      <div class="card" id="dest6">
+        <img src="Assets/Semien Mountain National Park.jpeg" alt="Semien National Park">
+        <h3>Semien Mountain National Park</h3>
+        <p>A place of dramatic landscapes, high-altitude trekking, and endemic wildlife.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- my testimonal section -->
+  <section class="testimonals">
+    <h2 class="section-title">What Our Clients Say</h2>
+    <div class="testimonals-grid">
+      <div class="testimonal" id="test1">
+        <p>Hemora Travels made our trip unforgettable!</p>
+        <h4>-Sara T.</h4>
+      </div>
+      <div class="testimonal" id="test2">
+        <p>Excellent service and beautiful destinations!</p>
+        <h4>-Michael A.</h4>
+      </div>
+      <div class="testimonal" id="test3">
+        <p>I'm very proud to have agencies like you in Ethiopia. Keep the good deed!</p>
+        <h4>-Hemen Mulat</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="service-grid">
+      <div class="service-box" id="service1">
+        <i class="fa-solid fa-wallet service-icon"></i>
+        <h3>Affordable Packages</h3>
+        <p>We offer budget-friendly travel experiences.</p>
+      </div>
+      <div class="service-box" id="service2">
+        <i class="fa-solid fa-map-location-dot service-icon"></i>
+        <h3>Trusted Guides</h3>
+        <p>Local guides with years of experience.</p>
+      </div>
+      <div class="service-box" id="service3">
+        <i class="fa-solid fa-headset service-icon"></i>
+        <h3>24/7 Support</h3>
+        <p>Your adventure is our priority anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <!--steps to book a trip on our website -->
+  <section class="booking-summary">
+    <div class="container">
+      <h2>How to Book Your Trip</h2>
+      <p>Planning your adventure is simple! Follow these easy steps:</p>
+      
+      <div class="booking-steps">
+        <div class="step">
+          <i class="fas fa-map-marker-alt fa-2x"></i>
+          <h3>Choose Destination</h3>
+          <p>Pick the Ethiopian destination you want to explore.</p>
+        </div>
+        <div class="step">
+          <i class="far fa-calendar-alt fa-2x"></i>
+          <h3>Select Dates</h3>
+          <p>Choose travel dates that suit your schedule.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-check-circle fa-2x"></i>
+          <h3>Confirm & Pay</h3>
+          <p>Review your details and secure your booking online.</p>
+        </div>
+      </div>
+      <a href="booking.html" class="btn-primary">Learn More & Book Now</a>
+    </div>
+  </section>
+
+  <!-- our footer section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Hemora Travels</h3>
+        <p>Explore the beauty of Ethiopia with us. We offer unforgettable travel experiences and top-notch services.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <a class="icon facebook" data-name="Facebook" href="https://facebook.com/HemoraTravels" target="_blank"><i class="fab fa-facebook"></i></a>
+        <a class="icon twitter" data-name="Twitter" href="https://twitter.com/HemoraTravels" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a class="icon instagram" data-name="Instagram" href="https://instagram.com/HemoraTravels" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="icon tiktok" data-name="TikTok" href="https://www.tiktok.com/@HemoraTravels" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a class="icon youtube" data-name="YouTube" href="https://youtube.com/@HemoraTravels" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a class="icon email" data-name="Email" href="mailto:info@hemoratravels.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Hemora Travels. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- JS hooks -->
+  <script src="/JavaScript/main.js"></script>
+</body>
+</html>

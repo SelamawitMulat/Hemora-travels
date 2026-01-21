@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destinations - Hemora Travels</title>
+  <link rel="stylesheet" href="destinations.css">
+  <link rel="icon" type="image/x-icon" href="Assets/ favicon2.ico">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- my navigation bar -->
+  <nav class="navbar">
+    <div class="logo">
+      <a href="index.html"><img src="Assets/logo.png" alt="Hemora Travels Logo"></a>
+      <h1>Hemora Travels</h1>
+    </div>
+    <!-- JS hook for hamburger menu -->
+    <input type="checkbox" id="menu-toggle"/>
+    <label for="menu-toggle" class="hamburger"><i class="fas fa-bars"></i></label>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destinations.html">Destinations</a></li>
+      <li><a href="booking.html">Book Now</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="about.html">About Us</a></li>
+    </ul>
+  </nav>
+
+  <!-- header for destinations page -->
+  <section class="dest-header-text">
+    <h1>Explore Ethiopia's Wonders</h1>
+    <p>Land of origins — history, wildlife, culture & breathtaking landscapes.</p>
+  </section>
+
+  <!-- An entry video -->
+  <section class="video-section">
+    <video id="dest-video" controls autoplay muted loop>
+      <source src="Assets/ethiopia.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </section>
+
+  <!-- main content of this page -->
+  <section class="main-content">
+    <div class="left-column">
+      <p>
+        Ethiopia is a land of diverse landscapes, ancient history, and vibrant culture. 
+        Our destinations cover every corner of this beautiful country, from towering mountains to serene lakes and bustling cities. 
+      </p>
+      <p>
+        Discover religious sites that have stood for centuries, historical monuments that tell stories of ancient civilizations, and natural wonders that will take your breath away. 
+      </p>
+      <p>
+        Whether you are an adventurer seeking thrilling experiences or a culture enthusiast wanting to learn about traditions, our carefully curated destinations have something for everyone.        
+      </p>
+      <p>
+        Plan your trip with ease and explore Ethiopia’s festivals, landscapes, and heritage sites with our comprehensive guides and collections of beautiful locations.
+      </p>
+      <p> 
+        Click on a category to begin your journey and explore destinations tailored to your interests.  
+      </p>
+    </div>
+    <div class="right-column">
+      <!-- JS hooks for category buttons -->
+      <a href="Dest_category/religious.html" class="category-btn" data-category="religious">Religious</a>
+      <a href="Dest_category/nature.html" class="category-btn" data-category="nature">Nature</a>
+      <a href="Dest_category/historical.html" class="category-btn" data-category="historical">Historical</a>
+      <a href="Dest_category/adventure.html" class="category-btn" data-category="adventure">Adventure / Scenic</a>
+      <a href="Dest_category/cultural.html" class="category-btn" data-category="cultural">Cultural</a>
+      <a href="Dest_category/festival.html" class="category-btn" data-category="festival">Festivals</a>
+    </div>
+  </section>
+
+  <!--steps to book a trip on our website -->
+  <section class="booking-summary">
+    <div class="container">
+      <h2>How to Book Your Trip</h2>
+      <p>Planning your adventure is simple! Follow these easy steps:</p>
+      
+      <div class="booking-steps">
+        <div class="step">
+          <i class="fas fa-map-marker-alt fa-2x"></i>
+          <h3>Choose Destination</h3>
+          <p>Pick the Ethiopian destination you want to explore.</p>
+        </div>
+        <div class="step">
+          <i class="far fa-calendar-alt fa-2x"></i>
+          <h3>Select Dates</h3>
+          <p>Choose travel dates that suit your schedule.</p>
+        </div>
+        <div class="step">
+          <i class="fas fa-check-circle fa-2x"></i>
+          <h3>Confirm & Pay</h3>
+          <p>Review your details and secure your booking online.</p>
+        </div>
+      </div>
+      <a href="booking.html" class="btn-primary">Learn More & Book Now</a>
+    </div>
+  </section>
+
+  <a href="index.html" class="back-button">Back</a>
+
+  <!-- our footer section -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-about">
+        <h3>Hemora Travels</h3>
+        <p>Explore the beauty of Ethiopia with us. We offer unforgettable travel experiences and top-notch services.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="destinations.html">Destinations</a></li>
+          <li><a href="booking.html">Book Now</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-social">
+        <a class="icon facebook" data-name="Facebook" href="https://facebook.com/HemoraTravels" target="_blank"><i class="fab fa-facebook-f"></i></a>
+        <a class="icon twitter" data-name="Twitter" href="https://twitter.com/HemoraTravels" target="_blank"><i class="fab fa-twitter"></i></a>
+        <a class="icon instagram" data-name="Instagram" href="https://instagram.com/HemoraTravels" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a class="icon tiktok" data-name="TikTok" href="https://www.tiktok.com/@HemoraTravels" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a class="icon youtube" data-name="YouTube" href="https://youtube.com/@HemoraTravels" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a class="icon email" data-name="Email" href="mailto:info@hemoratravels.com"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Hemora Travels. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- JS hook for destinations -->
+  <script src="/JavaScript/destination.js"></script>
+</body>
+</html>
