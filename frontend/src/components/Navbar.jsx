@@ -1,9 +1,17 @@
-import { NavLink, useLocation } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 import "../styles/index.css";
 
 export function Navbar() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
   const isActive = (to) => (location.pathname === to ? "active" : undefined);
+
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+  };
 
   return (
     <nav className="navbar">
@@ -46,6 +54,24 @@ export function Navbar() {
             About Us
           </NavLink>
         </li>
+        {user ? (
+          <>
+            <li>
+              <NavLink to={user.role === 'admin' ? '/admin' : '/dashboard'}>
+                {user.role === 'admin' ? 'Admin' : 'Dashboard'}
+              </NavLink>
+            </li>
+            <li>
+              <button onClick={handleLogout} className="nav-logout-btn">
+                Logout
+              </button>
+            </li>
+          </>
+        ) : (
+          <li>
+            <NavLink to="/login">Login</NavLink>
+          </li>
+        )}
       </ul>
     </nav>
   );
