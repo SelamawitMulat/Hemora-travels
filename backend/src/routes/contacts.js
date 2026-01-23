@@ -1,4 +1,5 @@
 const Contact = require('../models/Contact');
+const logger = require('../utils/logger');
 
 function handleContacts(req, res) {
   // CORS headers
@@ -15,9 +16,11 @@ function handleContacts(req, res) {
   if (req.method === 'GET') {
     try {
       const contacts = Contact.findAll();
+      logger.info('Fetched all contacts', { count: contacts.length });
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true, data: contacts }));
     } catch (error) {
+      logger.error('Error fetching contacts', { error: error.message, stack: error.stack });
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: error.message }));
     }
@@ -36,15 +39,18 @@ function handleContacts(req, res) {
         
         // Validate required fields
         if (!data.name || !data.email || !data.message) {
+          logger.warn('Contact form submission with missing fields', { data });
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: 'Missing required fields' }));
           return;
         }
 
         const contact = Contact.create(data);
+        logger.success('Contact form submitted', { contactId: contact.id, email: data.email });
         res.writeHead(201, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: true, data: contact }));
       } catch (error) {
+        logger.error('Error creating contact', { error: error.message, stack: error.stack });
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: error.message }));
       }
@@ -59,9 +65,11 @@ function handleContacts(req, res) {
     
     try {
       Contact.delete(id);
+      logger.info('Contact deleted', { contactId: id });
       res.writeHead(200, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: true, message: 'Contact deleted' }));
     } catch (error) {
+      logger.error('Error deleting contact', { contactId: id, error: error.message });
       res.writeHead(500, { 'Content-Type': 'application/json' });
       res.end(JSON.stringify({ success: false, error: error.message }));
     }

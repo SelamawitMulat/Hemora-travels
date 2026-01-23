@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Toast from '../components/Toast';
 import '../styles/admin.css';
 
 function AdminDashboard() {
@@ -10,6 +11,8 @@ function AdminDashboard() {
   const [contacts, setContacts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('bookings');
+  const [toast, setToast] = useState({ message: '', type: '' });
+  const [selectedBooking, setSelectedBooking] = useState(null);
 
   useEffect(() => {
     if (!user || user.role !== 'admin') {
@@ -50,14 +53,31 @@ function AdminDashboard() {
       });
       const data = await response.json();
       if (data.success) {
+        setToast({ 
+          message: `Booking status updated to ${status} successfully!`, 
+          type: 'success' 
+        });
         fetchData();
+      } else {
+        setToast({ 
+          message: data.error || 'Failed to update status', 
+          type: 'error' 
+        });
       }
     } catch (error) {
+      setToast({ 
+        message: 'Error updating status. Please try again.', 
+        type: 'error' 
+      });
       console.error('Error updating status:', error);
     }
   };
 
   const deleteContact = async (id) => {
+    if (!window.confirm('Are you sure you want to delete this contact?')) {
+      return;
+    }
+    
     const token = getToken();
     try {
       const response = await fetch(`/api/contacts/${id}`, {
@@ -65,9 +85,22 @@ function AdminDashboard() {
         headers: { 'Authorization': `Bearer ${token}` }
       });
       if (response.ok) {
+        setToast({ 
+          message: 'Contact deleted successfully!', 
+          type: 'success' 
+        });
         fetchData();
+      } else {
+        setToast({ 
+          message: 'Failed to delete contact', 
+          type: 'error' 
+        });
       }
     } catch (error) {
+      setToast({ 
+        message: 'Error deleting contact. Please try again.', 
+        type: 'error' 
+      });
       console.error('Error deleting contact:', error);
     }
   };
@@ -118,7 +151,12 @@ function AdminDashboard() {
                 </thead>
                 <tbody>
                   {bookings.map(booking => (
-                    <tr key={booking.id}>
+                    <tr 
+                      key={booking.id} 
+                      className="booking-row"
+                      onClick={() => setSelectedBooking(booking)}
+                      style={{ cursor: 'pointer' }}
+                    >
                       <td>{booking.id}</td>
                       <td>{booking.full_name}</td>
                       <td>{booking.email}</td>
@@ -128,7 +166,11 @@ function AdminDashboard() {
                       <td>
                         <select
                           value={booking.status || 'pending'}
-                          onChange={(e) => updateBookingStatus(booking.id, e.target.value)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            updateBookingStatus(booking.id, e.target.value);
+                          }}
+                          onClick={(e) => e.stopPropagation()}
                           className={`status-select ${booking.status || 'pending'}`}
                         >
                           <option value="pending">Pending</option>
@@ -139,7 +181,10 @@ function AdminDashboard() {
                       <td>
                         <button 
                           className="btn-danger"
-                          onClick={() => updateBookingStatus(booking.id, 'cancelled')}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            updateBookingStatus(booking.id, 'cancelled');
+                          }}
                         >
                           Cancel
                         </button>
@@ -182,6 +227,157 @@ function AdminDashboard() {
           )}
         </section>
       )}
+      {/* Booking Detail Modal */}
+      {selectedBooking && (
+        <div className="modal-overlay" onClick={() => setSelectedBooking(null)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <h2>Booking Details</h2>
+              <button className="modal-close" onClick={() => setSelectedBooking(null)}>×</button>
+            </div>
+            <div className="modal-body">
+              <div className="booking-detail-grid">
+                <div className="detail-section">
+                  <h3>Booking Information</h3>
+                  <div className="detail-item">
+                    <span className="detail-label">Booking ID:</span>
+                    <span className="detail-value">#{selectedBooking.id}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Status:</span>
+                    <span className={`detail-value status-badge ${selectedBooking.status || 'pending'}`}>
+                      {selectedBooking.status || 'pending'}
+                    </span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Created:</span>
+                    <span className="detail-value">
+                      {new Date(selectedBooking.created_at).toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="detail-section">
+                  <h3>Traveler Information</h3>
+                  <div className="detail-item">
+                    <span className="detail-label">Full Name:</span>
+                    <span className="detail-value">{selectedBooking.full_name}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Email:</span>
+                    <span className="detail-value">
+                      <a href={`mailto:${selectedBooking.email}`}>{selectedBooking.email}</a>
+                    </span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Phone:</span>
+                    <span className="detail-value">
+                      <a href={`tel:${selectedBooking.phone}`}>{selectedBooking.phone}</a>
+                    </span>
+                  </div>
+                </div>
+
+                <div className="detail-section">
+                  <h3>Trip Details</h3>
+                  <div className="detail-item">
+                    <span className="detail-label">Category:</span>
+                    <span className="detail-value">{selectedBooking.category}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Destination:</span>
+                    <span className="detail-value">{selectedBooking.destination}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Travelers:</span>
+                    <span className="detail-value">{selectedBooking.travelers}</span>
+                  </div>
+                  <div className="detail-item">
+                    <span className="detail-label">Travel Class:</span>
+                    <span className="detail-value">{selectedBooking.travel_class}</span>
+                  </div>
+                </div>
+
+                <div className="detail-section">
+                  <h3>Dates</h3>
+                  <div className="detail-item">
+                    <span className="detail-label">Departure Date:</span>
+                    <span className="detail-value">
+                      {new Date(selectedBooking.departure_date).toLocaleDateString('en-US', {
+                        weekday: 'long',
+                        year: 'numeric',
+                        month: 'long',
+                        day: 'numeric'
+                      })}
+                    </span>
+                  </div>
+                  {selectedBooking.return_date && (
+                    <div className="detail-item">
+                      <span className="detail-label">Return Date:</span>
+                      <span className="detail-value">
+                        {new Date(selectedBooking.return_date).toLocaleDateString('en-US', {
+                          weekday: 'long',
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                        })}
+                      </span>
+                    </div>
+                  )}
+                </div>
+
+                <div className="detail-section">
+                  <h3>Payment & Additional Info</h3>
+                  <div className="detail-item">
+                    <span className="detail-label">Payment Method:</span>
+                    <span className="detail-value">{selectedBooking.payment}</span>
+                  </div>
+                  {selectedBooking.special_requests && (
+                    <div className="detail-item full-width">
+                      <span className="detail-label">Special Requests:</span>
+                      <span className="detail-value">{selectedBooking.special_requests}</span>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+            <div className="modal-footer">
+              <select
+                value={selectedBooking.status || 'pending'}
+                onChange={(e) => {
+                  updateBookingStatus(selectedBooking.id, e.target.value);
+                  setSelectedBooking({ ...selectedBooking, status: e.target.value });
+                }}
+                className={`status-select ${selectedBooking.status || 'pending'}`}
+              >
+                <option value="pending">Pending</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+              <button 
+                className="btn-danger"
+                onClick={() => {
+                  updateBookingStatus(selectedBooking.id, 'cancelled');
+                  setSelectedBooking({ ...selectedBooking, status: 'cancelled' });
+                }}
+              >
+                Cancel Booking
+              </button>
+              <button 
+                className="btn-secondary"
+                onClick={() => setSelectedBooking(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <Toast 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast({ message: '', type: '' })}
+      />
     </div>
   );
 }

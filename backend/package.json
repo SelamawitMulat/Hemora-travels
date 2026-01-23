@@ -6,7 +6,10 @@
   "scripts": {
     "start": "node src/app.js",
     "dev": "node src/app.js",
-    "create-admin": "node src/scripts/createAdmin.js"
+    "create-admin": "node src/scripts/createAdmin.js",
+    "view-db": "node src/scripts/viewDatabase.js",
+    "query-db": "node src/scripts/queryDatabase.js",
+    "check-bookings": "node src/scripts/checkBookingOwnership.js"
   },
   "keywords": [],
   "author": "",

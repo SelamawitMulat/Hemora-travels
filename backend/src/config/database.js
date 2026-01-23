@@ -47,6 +47,30 @@ db.exec(`
   );
 `);
 
+// Migration: Add missing columns to bookings table if they don't exist
+try {
+  const tableInfo = db.pragma('table_info(bookings)');
+  const columnNames = tableInfo.map(col => col.name);
+  
+  // Add user_id column if missing
+  if (!columnNames.includes('user_id')) {
+    console.log('Migrating: Adding user_id column to bookings table...');
+    db.exec('ALTER TABLE bookings ADD COLUMN user_id INTEGER');
+    console.log('Migration completed: user_id column added');
+  }
+  
+  // Add status column if missing
+  if (!columnNames.includes('status')) {
+    console.log('Migrating: Adding status column to bookings table...');
+    db.exec("ALTER TABLE bookings ADD COLUMN status TEXT DEFAULT 'pending'");
+    // Update existing bookings to have 'pending' status
+    db.exec("UPDATE bookings SET status = 'pending' WHERE status IS NULL");
+    console.log('Migration completed: status column added');
+  }
+} catch (error) {
+  console.error('Migration error:', error.message);
+}
+
 console.log('Database initialized successfully');
 
 module.exports = db;

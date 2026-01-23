@@ -1,5 +1,6 @@
 const User = require('../models/User');
 const jwt = require('jsonwebtoken');
+const logger = require('../utils/logger');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'hemora-travels-secret-key-change-in-production';
 
@@ -35,6 +36,7 @@ function handleAuth(req, res) {
         // Check if user already exists
         const existingUser = User.findByEmail(data.email);
         if (existingUser) {
+          logger.warn('Registration attempt with existing email', { email: data.email });
           res.writeHead(400, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: 'Email already registered' }));
           return;
@@ -42,6 +44,7 @@ function handleAuth(req, res) {
 
         // Create user
         const user = await User.create(data);
+        logger.success('User registered successfully', { userId: user.id, email: user.email, role: user.role });
         
         // Generate JWT token
         const token = jwt.sign(
@@ -57,6 +60,7 @@ function handleAuth(req, res) {
           user: { id: user.id, name: user.name, email: user.email, role: user.role }
         }));
       } catch (error) {
+        logger.error('Registration error', { error: error.message, stack: error.stack });
         res.writeHead(400, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: error.message }));
       }
@@ -83,6 +87,7 @@ function handleAuth(req, res) {
         // Find user
         const user = User.findByEmail(data.email);
         if (!user) {
+          logger.warn('Login attempt with non-existent email', { email: data.email });
           res.writeHead(401, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: 'Invalid email or password' }));
           return;
@@ -91,10 +96,13 @@ function handleAuth(req, res) {
         // Verify password
         const isValid = await User.verifyPassword(data.password, user.password);
         if (!isValid) {
+          logger.warn('Login attempt with invalid password', { email: data.email, userId: user.id });
           res.writeHead(401, { 'Content-Type': 'application/json' });
           res.end(JSON.stringify({ success: false, error: 'Invalid email or password' }));
           return;
         }
+
+        logger.success('User logged in successfully', { userId: user.id, email: user.email, role: user.role });
 
         // Generate JWT token
         const token = jwt.sign(
@@ -110,6 +118,7 @@ function handleAuth(req, res) {
           user: { id: user.id, name: user.name, email: user.email, role: user.role }
         }));
       } catch (error) {
+        logger.error('Login error', { error: error.message, stack: error.stack });
         res.writeHead(500, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ success: false, error: error.message }));
       }

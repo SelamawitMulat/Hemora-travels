@@ -27,8 +27,15 @@ class Booking {
   }
 
   static findByUserId(userId) {
+    // Only return bookings where user_id matches exactly
     const stmt = db.prepare('SELECT * FROM bookings WHERE user_id = ? ORDER BY created_at DESC');
     return stmt.all(userId);
+  }
+
+  static findByUserEmail(email) {
+    // For guest bookings (user_id is null), filter by email
+    const stmt = db.prepare('SELECT * FROM bookings WHERE user_id IS NULL AND email = ? ORDER BY created_at DESC');
+    return stmt.all(email);
   }
 
   static updateStatus(id, status) {

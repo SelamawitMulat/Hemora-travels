@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Toast from '../components/Toast';
 import '../styles/auth.css';
 
 function Register() {
   const [formData, setFormData] = useState({ name: '', email: '', password: '', confirmPassword: '' });
-  const [error, setError] = useState('');
+  const [toast, setToast] = useState({ message: '', type: '' });
   const [loading, setLoading] = useState(false);
   const { register, user } = useAuth();
   const navigate = useNavigate();
@@ -22,24 +23,33 @@ function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setToast({ message: '', type: '' });
 
     if (formData.password !== formData.confirmPassword) {
-      setError('Passwords do not match');
+      setToast({ message: 'Passwords do not match', type: 'error' });
       return;
     }
 
     if (formData.password.length < 6) {
-      setError('Password must be at least 6 characters');
+      setToast({ message: 'Password must be at least 6 characters', type: 'error' });
       return;
     }
 
     setLoading(true);
     const result = await register(formData.name, formData.email, formData.password);
     if (result.success) {
-      navigate('/dashboard');
+      setToast({ 
+        message: `Account created successfully! Welcome, ${formData.name}! 🎉`, 
+        type: 'success' 
+      });
+      setTimeout(() => {
+        navigate('/dashboard');
+      }, 1500);
     } else {
-      setError(result.error || 'Registration failed');
+      setToast({ 
+        message: result.error || 'Registration failed. Please try again.', 
+        type: 'error' 
+      });
       setLoading(false);
     }
   };
@@ -49,7 +59,6 @@ function Register() {
       <div className="auth-box">
         <h2>Create Account</h2>
         <form onSubmit={handleSubmit}>
-          {error && <div className="error-message">{error}</div>}
           <label htmlFor="name">Full Name</label>
           <input
             type="text"
@@ -99,6 +108,11 @@ function Register() {
           Already have an account? <Link to="/login">Login here</Link>
         </p>
       </div>
+      <Toast 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast({ message: '', type: '' })}
+      />
     </div>
   );
 }

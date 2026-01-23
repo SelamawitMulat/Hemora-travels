@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import Toast from "../components/Toast";
 import "../styles/contact.css";
 
 function Contact() {
@@ -8,7 +9,8 @@ function Contact() {
     email: '',
     message: ''
   });
-  const [message, setMessage] = useState({ text: '', type: '' });
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState({ message: '', type: '' });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -17,7 +19,8 @@ function Contact() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage({ text: 'Sending...', type: 'info' });
+    setLoading(true);
+    setToast({ message: '', type: '' });
 
     try {
       const response = await fetch("/api/contacts", {
@@ -29,13 +32,24 @@ function Contact() {
       const data = await response.json();
       
       if (response.ok) {
-        setMessage({ text: "Message sent successfully! We will get back to you soon.", type: "success" });
+        setToast({ 
+          message: "✅ Message sent successfully! We will get back to you soon.", 
+          type: "success" 
+        });
         setFormData({ name: "", email: "", message: "" });
       } else {
-        setMessage({ text: data.error || "Failed to send message. Please try again.", type: "error" });
+        setToast({ 
+          message: data.error || "Failed to send message. Please try again.", 
+          type: "error" 
+        });
       }
     } catch (error) {
-      setMessage({ text: "Network error. Please check your connection and try again.", type: "error" });
+      setToast({ 
+        message: "Network error. Please check your connection and try again.", 
+        type: "error" 
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -79,10 +93,9 @@ function Contact() {
             onChange={handleChange}
             required
           ></textarea>
-          <div id="form-message" className={`form-message ${message.type}`}>
-            {message.text && <p>{message.text}</p>}
-          </div>
-          <button type="submit">Send Message</button>
+          <button type="submit" disabled={loading}>
+            {loading ? 'Sending...' : 'Send Message'}
+          </button>
         </form>
       </section>
 
@@ -109,6 +122,11 @@ function Contact() {
       </section>
 
       <Link to="/destinations" className="back-button">Back</Link>
+      <Toast 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast({ message: '', type: '' })}
+      />
     </>
   );
 }

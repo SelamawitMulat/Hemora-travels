@@ -41,11 +41,15 @@
   border-radius: 8px;
   font-size: 1rem;
   transition: border-color 0.3s;
+  background-color: #fff;
+  color: #333;
 }
 
 .auth-box input:focus {
   outline: none;
   border-color: #0077cc;
+  background-color: #fff;
+  color: #333;
 }
 
 .auth-box button {
@@ -67,6 +71,10 @@
 .auth-box button:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+  background-color: #999;
+}
+.auth-box button:disabled:hover {
+  background-color: #999;
 }
 
 .error-message {

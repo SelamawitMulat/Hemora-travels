@@ -1,12 +1,15 @@
 import { useState } from "react";
 import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
+import Toast from "../components/Toast";
 import "../styles/booking.css";
 
 function Booking() {
-  const { getToken } = useAuth();
+  const { getToken, user } = useAuth();
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
-    'full-name': '',
-    email: '',
+    'full-name': user?.name || '',
+    email: user?.email || '',
     phone: '',
     category: '',
     destination: '',
@@ -17,7 +20,8 @@ function Booking() {
     payment: '',
     'special-requests': ''
   });
-  const [message, setMessage] = useState({ text: '', type: '' });
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState({ message: '', type: '' });
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,22 +30,32 @@ function Booking() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setMessage({ text: 'Submitting...', type: 'info' });
+    setLoading(true);
+    setToast({ message: '', type: '' });
 
     try {
+      const token = getToken();
+      const headers = { "Content-Type": "application/json" };
+      if (token) {
+        headers['Authorization'] = `Bearer ${token}`;
+      }
+
       const response = await fetch("/api/bookings", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers,
         body: JSON.stringify(formData),
       });
 
       const data = await response.json();
       
       if (response.ok) {
-        setMessage({ text: "Booking submitted successfully! We will contact you soon.", type: "success" });
+        setToast({ 
+          message: "🎉 Booking submitted successfully! We will contact you soon.", 
+          type: "success" 
+        });
         setFormData({
-          'full-name': '',
-          email: "",
+          'full-name': user?.name || '',
+          email: user?.email || '',
           phone: "",
           category: "",
           destination: "",
@@ -52,11 +66,26 @@ function Booking() {
           payment: "",
           'special-requests': ""
         });
+        
+        // Redirect to dashboard if logged in, otherwise stay on page
+        if (user) {
+          setTimeout(() => {
+            navigate('/dashboard');
+          }, 2000);
+        }
       } else {
-        setMessage({ text: data.error || "Failed to submit booking. Please try again.", type: "error" });
+        setToast({ 
+          message: data.error || "Failed to submit booking. Please try again.", 
+          type: "error" 
+        });
       }
     } catch (error) {
-      setMessage({ text: "Network error. Please check your connection and try again.", type: "error" });
+      setToast({ 
+        message: "Network error. Please check your connection and try again.", 
+        type: "error" 
+      });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -336,12 +365,10 @@ function Booking() {
             onChange={handleChange}
           ></textarea>
 
-          <div id="form-message" className={`form-message ${message.type}`}>
-            {message.text && <p>{message.text}</p>}
-          </div>
-
           <div className="form-buttons">
-            <button type="submit">Book Now</button>
+            <button type="submit" disabled={loading}>
+              {loading ? 'Submitting...' : 'Book Now'}
+            </button>
             <button type="reset" onClick={() => {
               setFormData({
                 'full-name': '',
@@ -361,6 +388,11 @@ function Booking() {
           </div>
         </form>
       </section>
+      <Toast 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast({ message: '', type: '' })}
+      />
     </>
   );
 }

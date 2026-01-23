@@ -47,7 +47,7 @@ export function AuthProvider({ children }) {
     if (data.success) {
       Cookies.set('token', data.token, { expires: 7 });
       setUser(data.user);
-      return { success: true };
+      return { success: true, user: data.user };
     }
     return { success: false, error: data.error };
   };
@@ -62,7 +62,7 @@ export function AuthProvider({ children }) {
     if (data.success) {
       Cookies.set('token', data.token, { expires: 7 });
       setUser(data.user);
-      return { success: true };
+      return { success: true, user: data.user };
     }
     return { success: false, error: data.error };
   };

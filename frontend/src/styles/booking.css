@@ -114,12 +114,16 @@ a{
     border-radius: 8px;
     font-size: 1rem;
     transition: border 0.3s;
+    background-color: #fff;
+    color: #333;
 }
 .booking-form input:focus,
 .booking-form select:focus,
 .booking-form textarea:focus {
     border-color: #0077cc;
     outline: none;
+    background-color: #fff;
+    color: #333;
 }
 .booking-form textarea {
     resize: vertical;
@@ -215,6 +219,14 @@ a{
 }
 .booking-form button[type="reset"]:hover {
     background-color: #999;
+}
+.booking-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #ccc;
+}
+.booking-form button:disabled:hover {
+    background-color: #ccc;
 }
 
 /* ================= JS form messages ================= */

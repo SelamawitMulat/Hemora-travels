@@ -1,11 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import Toast from '../components/Toast';
 import '../styles/auth.css';
 
 function Login() {
   const [formData, setFormData] = useState({ email: '', password: '' });
-  const [error, setError] = useState('');
+  const [toast, setToast] = useState({ message: '', type: '' });
   const [loading, setLoading] = useState(false);
   const { login, user } = useAuth();
   const navigate = useNavigate();
@@ -22,14 +23,25 @@ function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setToast({ message: '', type: '' });
     setLoading(true);
 
     const result = await login(formData.email, formData.password);
     if (result.success) {
-      navigate(user?.role === 'admin' ? '/admin' : '/dashboard');
+      // Get user from auth context after login
+      const currentUser = result.user;
+      setToast({ 
+        message: `Welcome back, ${currentUser?.name || 'User'}! 🎉`, 
+        type: 'success' 
+      });
+      setTimeout(() => {
+        navigate(currentUser?.role === 'admin' ? '/admin' : '/dashboard');
+      }, 1000);
     } else {
-      setError(result.error || 'Login failed');
+      setToast({ 
+        message: result.error || 'Login failed. Please check your credentials.', 
+        type: 'error' 
+      });
       setLoading(false);
     }
   };
@@ -39,7 +51,6 @@ function Login() {
       <div className="auth-box">
         <h2>Login to Hemora Travels</h2>
         <form onSubmit={handleSubmit}>
-          {error && <div className="error-message">{error}</div>}
           <label htmlFor="email">Email</label>
           <input
             type="email"
@@ -68,6 +79,11 @@ function Login() {
           Don't have an account? <Link to="/register">Register here</Link>
         </p>
       </div>
+      <Toast 
+        message={toast.message} 
+        type={toast.type} 
+        onClose={() => setToast({ message: '', type: '' })}
+      />
     </div>
   );
 }
